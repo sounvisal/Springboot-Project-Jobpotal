@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/styles.css}"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Job Seeker Profile</title>
+</head>
+
+<body>
+<div class="row" style="margin-right:0">
+    <div class="col-5 coffee_mug_background">
+        <div class="logo_left mt-3 pt-4 ms-5 pl-5">
+            <h2 class="logo" style="color: white">hotdevjobs <span class="logo_com">.com</span></h2>
+        </div>
+    </div>
+    <div class="col-7">
+        <div class="myForm">
+            <form th:action="@{/job-seeker-profile/addNew}" th:object="${profile}" method="post"
+                  enctype="multipart/form-data">
+                <div class="row gutters">
+                    <div class="row mt-5">
+                        <div class="col-md-12">
+                            <div class="d-flex justify-content-center">
+                                <h1 class="heading_font font-weight-bold">Job Seeker</h1>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div>
+                                    <h2 class="d-flex justify-content-center heading_font">Set up your Profile</h2>
+                                </div>
+                            </div>
+
+                            <div class="card-body ms-2.5">
+                                <label class="heading_font font_sub_heading_color">Name</label>
+                                <div class="row">
+                                    <div class="col-md-6 pr-1">
+                                        <input placeholder="First Name" id="firstName" th:field="*{firstName}"
+                                               name="firstName" type="text" class="form-control"/>
+                                    </div>
+                                    <div class="col-md-6 pl-1">
+                                        <input placeholder="Last Name" id="lastName" name="lastName"
+                                               th:field="*{lastName}" type="text" class="form-control"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 pr-1">
+                                        <input placeholder="City" name="city" th:field="*{city}" type="text"
+                                               class="form-control"/>
+                                    </div>
+                                    <div class="col-md-4 px-1">
+                                        <input placeholder="State" name="state" type="text" th:field="*{state}"
+                                               class="form-control"/>
+                                    </div>
+                                    <div class="col-md-4 pl-1">
+                                        <input placeholder="Country" name="country" th:field="*{country}" type="text"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <label class="heading_font font_sub_heading_color mt-2">Work Details</label>
+                                <div class="row">
+                                    <div class="col-md-6 pr-1">
+                                        <select th:field="*{workAuthorization}" class="form-control" name="workAuthorization">
+                                            <option value="">-- Work Authorization --</option>
+                                            <option value="US Citizen">US Citizen</option>
+                                            <option value="Canadian Citizen">Canadian Citizen</option>
+                                            <option value="Green Card">Green Card</option>
+                                            <option value="H1 Visa">H1 Visa</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 pl-1">
+                                        <select th:field="*{employmentType}" class="form-control" name="employmentType">
+                                            <option value="">-- Employment Type --</option>
+                                            <option value="Full-Time">Full-Time</option>
+                                            <option value="Part-Time">Part-Time</option>
+                                            <option value="Freelance/Contractual">Freelance/Contractual</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <label class="heading_font font_sub_heading_color mt-2">Skills</label>
+                                <th:block th:each="skill, iterStat : ${skills}">
+                                    <div class="row mb-2">
+                                        <input type="hidden" th:field="*{skills[__${iterStat.index}__].id}"/>
+                                        <div class="col-md-4 pr-1">
+                                            <input placeholder="Skill (e.g. Java)"
+                                                   th:field="*{skills[__${iterStat.index}__].name}" type="text"
+                                                   class="form-control"/>
+                                        </div>
+                                        <div class="col-md-4 px-1">
+                                            <select th:field="*{skills[__${iterStat.index}__].experienceLevel}"
+                                                    class="form-control">
+                                                <option value="">-- Level --</option>
+                                                <option value="Beginner">Beginner</option>
+                                                <option value="Intermediate">Intermediate</option>
+                                                <option value="Expert">Expert</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4 pl-1">
+                                            <input placeholder="Years of Experience"
+                                                   th:field="*{skills[__${iterStat.index}__].yearOfExperience}"
+                                                   type="text" class="form-control"/>
+                                        </div>
+                                    </div>
+                                </th:block>
+
+                                <label class="heading_font font_sub_heading_color mt-2">Profile Photo</label>
+                                <div class="row">
+                                    <div class="col">
+                                        <input type="file" name="image" class="form-control"
+                                               accept="image/png, image/jpeg"/>
+                                        <input type="text" name="profilePhoto" th:field="*{profilePhoto}"
+                                               class="form-control" hidden/>
+                                    </div>
+                                </div>
+
+                                <label class="heading_font font_sub_heading_color mt-2">Resume (PDF)</label>
+                                <div class="row">
+                                    <div class="col">
+                                        <input type="file" name="pdf" class="form-control" accept="application/pdf"/>
+                                        <input type="text" name="resume" th:field="*{resume}" class="form-control"
+                                               hidden/>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-4">
+                                    <div class="col d-flex justify-content-center">
+                                        <button type="submit" id="submit2" name="submit"
+                                                class="btn btn-primary base_button px-4 py-2">Save
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" th:src="@{/js/main.js}"></script>
+</html>
